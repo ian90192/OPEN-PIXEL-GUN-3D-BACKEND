@@ -11,6 +11,7 @@ WORKDIR /src
 # Copy only inputs needed by the build. Runtime state, credentials and local
 # vendor bundles are excluded by .dockerignore and can never enter an image.
 COPY go.mod ./
+COPY go.sum ./
 COPY cmd ./cmd
 COPY internal ./internal
 COPY content ./content
