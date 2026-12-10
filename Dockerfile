@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-ARG GO_VERSION=1.24
+ARG GO_VERSION=1.26
 ARG ALPINE_VERSION=3.22
 
 FROM golang:${GO_VERSION}-alpine AS build
