@@ -19,10 +19,10 @@ COPY content ./content
 ARG VERSION=docker
 RUN CGO_ENABLED=0 GOOS=linux go test ./... && \
     CGO_ENABLED=0 GOOS=linux go build \
-      -trimpath \
-      -ldflags="-s -w -X main.version=${VERSION}" \
-      -o /out/opg3d-backend \
-      ./cmd/opg3d-backend
+        -trimpath \
+        -ldflags="-s -w -X main.version=${VERSION}" \
+        -o /out/opg3d-backend \
+        ./cmd/opg3d-backend
 
 FROM alpine:${ALPINE_VERSION} AS runtime
 
@@ -43,12 +43,11 @@ ENV OPG3D_ADDR=:8080 \
     OPG3D_CONTENT_DIR=/app/content \
     OPG3D_DISCOVERY_PORT=47318
 
-USER 10001:10001
 
 EXPOSE 8080/tcp 47318/udp
 STOPSIGNAL SIGTERM
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/v1/ping"]
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/v1/ping"]
 
 ENTRYPOINT ["/usr/local/bin/opg3d-backend"]
